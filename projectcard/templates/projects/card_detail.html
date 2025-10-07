@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ card.name }}</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+      text-align: center;
+    }
+    img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    p {
+      width: 400px;
+      margin: 20px auto;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <img src="{{ card.image.url }}" alt="{{ card.name }}">
+  <h1>{{ card.name }}</h1>
+  <p>{{ card.description }}</p>
+  <a href="{% url 'projectcard:card_list' %}">Back to list</a>
+</body>
+</html>
